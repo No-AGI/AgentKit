@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentkit-portable"
-version = "0.2.0"
+version = "0.3.0.dev0"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 description = "Portable task cards, scope checks and status-only secret checks for AI assistants"

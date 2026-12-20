@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Guided setup with a preview and explicit confirmation.
+- English and Russian command help and interactive prompts.
+- Read-only project diagnostics for parallel rules and missing imports.
+
 ## 0.2.0
 
 - AgentKit CLI, read-only doctor and explicit user, machine and project profiles.

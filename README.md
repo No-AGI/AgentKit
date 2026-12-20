@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/agentkit.svg" width="420" alt="AgentKit"></p>
+
 # AgentKit
 
 [![Tests](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml/badge.svg)](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml)
@@ -6,6 +8,10 @@
 Give an IDE assistant and a terminal agent the same task boundary. AgentKit validates a JSON task card, checks proposed writes, and installs project instructions only when you explicitly ask it to. Python 3.11+. The core works offline with no runtime dependencies.
 
 [Русское руководство](docs/ru.md) · [Profiles and recovery](docs/setup.md) · [Integration guide](docs/integration.md) · [Security model](SECURITY.md)
+
+## Choose a version
+
+[Download v0.2.0](https://github.com/No-AGI/AgentKit/releases/tag/v0.2.0) for the stable CLI and [release documentation](https://github.com/No-AGI/AgentKit/tree/v0.2.0). The main branch adds the onboarding wizard, English and Russian CLI prompts, and project diagnostics. These additions are not in the v0.2.0 wheel.
 
 ## Quick start
 
@@ -33,6 +39,15 @@ agentkit rollback ../agentkit-demo --adapter codex
 
 Choose codex in the interactive prompt and type APPLY to confirm. Rollback also previews by default. Add `--apply` to move the managed file into quarantine. Existing files are never adopted automatically. Use the same adapter when updating or rolling back.
 
+## Guided setup on main
+
+~~~sh
+agentkit doctor --project ../agentkit-demo
+agentkit --lang ru init ../agentkit-demo
+~~~
+
+The wizard lists detected commands and existing rules without printing rule contents. Choose an adapter and review the preview. Only typing APPLY writes a file. Use --lang en for English. Machine-readable status codes keep their original names.
+
 ## What is allowed?
 
 ~~~sh
@@ -40,10 +55,20 @@ agentkit permit examples/edit.json docs/guide.md
 agentkit permit examples/edit.json docs/private/data
 ~~~
 
+Example session:
+
+~~~text
+$ agentkit permit examples/edit.json docs/guide.md
+{"permitted": true}
+$ agentkit permit examples/edit.json docs/private/data
+{"permitted": false}
+~~~
+
 The second command prints `{"permitted": false}` and exits with code 4. A task card describes intent. The host still needs to enforce permissions and resolve real paths.
 
 | Command | Purpose |
 | --- | --- |
+| init | Walk through project setup in a terminal |
 | doctor | Detect CLI tools on PATH and common desktop installations without launching them |
 | profile | Show effective user, machine and project settings |
 | install, update, rollback | Preview or apply one project rules file |

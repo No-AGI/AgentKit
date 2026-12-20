@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-labelledby="name">
+  <title id="name">AgentKit</title>
+  <rect x="2" y="6" width="516" height="108" rx="24" fill="#101d32"/>
+  <g fill="none" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M47 36 25 60l22 24m50-48 22 24-22 24" stroke="#77ddc3"/>
+    <path d="m52 77 20-40 20 40M60 64h24" stroke="#f3f6fc"/>
+  </g>
+  <text x="146" y="82" font-family="system-ui, sans-serif" font-size="67" font-weight="700" letter-spacing="-2" fill="#f3f6fc">Agent<tspan fill="#77ddc3">Kit</tspan></text>
+</svg>
