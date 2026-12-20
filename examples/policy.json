@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "projects": {
+    "demo": {
+      "reviewer": [],
+      "operator": ["service"]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "task": "docs-01",
+  "goal": "Correct the setup guide.",
+  "root": "/workspace/demo",
+  "write": true,
+  "allow": ["docs"],
+  "exclude": ["docs/private"],
+  "owner": "docs-team",
+  "journal": "docs/changes.jsonl",
+  "checks": ["Validate local links", "Review the diff"],
+  "rollback": "Restore only the edited files from the verified pre-change snapshot."
+}

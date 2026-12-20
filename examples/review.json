@@ -1,0 +1,12 @@
+{
+  "task": "review-docs",
+  "goal": "Review documentation and list broken local links.",
+  "root": "",
+  "write": false,
+  "allow": [],
+  "exclude": ["private", "vendor"],
+  "owner": "",
+  "journal": "",
+  "checks": ["List the files reviewed"],
+  "rollback": ""
+}
