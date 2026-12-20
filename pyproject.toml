@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentkit-portable"
-version = "0.1.0"
+version = "0.2.0"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 description = "Portable task cards, scope checks and status-only secret checks for AI assistants"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -14,6 +16,7 @@ dependencies = []
 native = ["keyring>=25,<26"]
 
 [project.scripts]
+agentkit = "agentkit_portable.__main__:main"
 agentkit-portable = "agentkit_portable.__main__:main"
 
 [tool.setuptools]

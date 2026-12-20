@@ -20,5 +20,5 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
       - run: python -m pip install .
-      - run: agentkit-portable validate examples/review.json
-        working-directory: .
+      - run: agentkit validate examples/review.json
+      - run: agentkit doctor

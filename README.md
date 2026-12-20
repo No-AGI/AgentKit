@@ -1,46 +1,58 @@
-# AgentKit Portable
+# AgentKit
 
-**One task card for IDE and CLI assistants.** Validate the scope of a change, render instructions, and check a proposed write before an agent starts. Python 3.11 or newer. The core works offline with the standard library.
+[![Tests](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml/badge.svg)](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-[Русское руководство](docs/ru.md) · [Integration guide](docs/integration.md) · [Security model](SECURITY.md)
+Give an IDE assistant and a terminal agent the same task boundary. AgentKit validates a JSON task card, checks proposed writes, and installs project instructions only when you explicitly ask it to. Python 3.11+. The core works offline with no runtime dependencies.
 
-## Try it in a checkout
+[Русское руководство](docs/ru.md) · [Profiles and recovery](docs/setup.md) · [Integration guide](docs/integration.md) · [Security model](SECURITY.md)
+
+## Quick start
+
+In a dedicated virtual environment, from the repository root:
 
 ~~~sh
-python -m agentkit_portable validate examples/review.json
-python -m agentkit_portable render examples/review.json --adapter codex
-python -m agentkit_portable permit examples/edit.json docs/guide.md
-python -m agentkit_portable permit examples/edit.json docs/private/data
+python -m pip install .
+agentkit doctor
+agentkit validate examples/review.json
+agentkit render examples/review.json --adapter codex
 ~~~
 
-The last command returns `{"permitted": false}` and exit code 4. Exclusions override the write list. The edit example requires an owner, checks, a journal location and a recovery plan.
+Without installation, replace `agentkit` with `python -m agentkit_portable`. The distribution name and earlier CLI alias are `agentkit-portable`. No package registry download is required for the source CLI.
 
-To install into a dedicated virtual environment, run `python -m pip install .` from the project directory. The installed command is `agentkit-portable`. No package registry release is required.
+## Try a reversible installation
 
-## Commands
+Choose a disposable directory outside this checkout. Preview the target first.
 
-| Command | Result |
+~~~sh
+mkdir ../agentkit-demo
+agentkit install ../agentkit-demo --adapter codex
+agentkit install ../agentkit-demo --interactive
+agentkit rollback ../agentkit-demo --adapter codex
+~~~
+
+Choose codex in the interactive prompt and type APPLY to confirm. Rollback also previews by default. Add `--apply` to move the managed file into quarantine. Existing files are never adopted automatically. Use the same adapter when updating or rolling back.
+
+## What is allowed?
+
+~~~sh
+agentkit permit examples/edit.json docs/guide.md
+agentkit permit examples/edit.json docs/private/data
+~~~
+
+The second command prints `{"permitted": false}` and exits with code 4. A task card describes intent. The host still needs to enforce permissions and resolve real paths.
+
+| Command | Purpose |
 | --- | --- |
-| `rules` | Print base instructions |
-| `validate CARD` | Check fields, types and scope |
-| `render CARD --adapter NAME` | Print a task-specific Markdown document |
-| `permit CARD PATH` | Evaluate one relative write path |
-| `audit CARD` | Emit a timestamp and card digest, omitting task text |
-| `plan POLICY PROJECT ROLE LABEL` | Evaluate a status permission without opening a store |
-| `check POLICY PROJECT ROLE LABEL` | Check a permitted native entry without printing its value |
+| doctor | Detect CLI tools on PATH and common desktop installations without launching them |
+| profile | Show effective user, machine and project settings |
+| install, update, rollback | Preview or apply one project rules file |
+| rules, render | Print instructions for a generic client, Codex, Claude Code, Gemini CLI, Cursor or OpenCode |
+| validate, permit, audit | Validate a card, check a relative write or emit a minimal decision record |
+| plan, check | Check permission or availability for a named secret without printing its value |
 
-Use `-` for JSON on stdin. The maximum input size is 64 KiB. Exit codes are 0 for success, 2 for invalid input, 3 for missing, 4 for denied and 5 for unavailable.
+Use `-` for a JSON card on stdin. The maximum input size per JSON file is 64 KiB. Exit codes: 0 success, 2 invalid input or conflict, 3 missing, 4 denied, 5 backend unavailable.
 
-## Scope
+## Contributing
 
-All adapters share a Markdown body. Cursor also gets an MDC header. The host chooses how to load the result. No editor configuration is installed. No client is launched. The only possible system-store lookup is an explicit, permitted `check`.
-
-A valid card is not an authorization. The host must enforce isolation, resolve links and verify the actual target before acting. A read-only card never permits writes. Treat rendered text as sensitive if the input is sensitive.
-
-## Development
-
-~~~sh
-python -B -m unittest discover -s tests -v
-~~~
-
-See [contributing](CONTRIBUTING.md) and [release notes](CHANGELOG.md). This is a local release candidate. No redistribution license has been selected.
+Run `python -B -m unittest discover -s tests -v`. See [contributing](CONTRIBUTING.md) and [release notes](CHANGELOG.md). Licensed under [Apache-2.0](LICENSE).

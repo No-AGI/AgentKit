@@ -6,6 +6,8 @@ build/
 dist/
 *.log
 *.jsonl
+.agentkit-quarantine-*.disabled
+.agentkit-*.pending
 .env*
 *.pem
 *.key
