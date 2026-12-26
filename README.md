@@ -11,7 +11,7 @@ Give an IDE assistant and a terminal agent the same task boundary. AgentKit vali
 
 ## Choose a version
 
-[Download v0.2.0](https://github.com/No-AGI/AgentKit/releases/tag/v0.2.0) for the stable CLI and [release documentation](https://github.com/No-AGI/AgentKit/tree/v0.2.0). The main branch adds the onboarding wizard, English and Russian CLI prompts, and project diagnostics. These additions are not in the v0.2.0 wheel.
+[Download the latest release](https://github.com/No-AGI/AgentKit/releases/latest) for the stable CLI and release documentation. The main branch adds the onboarding wizard, English and Russian CLI prompts, and project diagnostics. These additions are not in the v0.2.0 wheel; see the [release notes](CHANGELOG.md) for the 0.3.0 changes.
 
 ## Quick start
 
@@ -24,7 +24,7 @@ agentkit validate examples/review.json
 agentkit render examples/review.json --adapter codex
 ~~~
 
-Without installation, replace `agentkit` with `python -m agentkit_portable`. The distribution name and earlier CLI alias are `agentkit-portable`. No package registry download is required for the source CLI.
+Without installation, replace `agentkit` with `python -m agentkit_portable`. The distribution name and earlier CLI alias are `agentkit-portable`. AgentKit is distributed through GitHub Releases; there is no PyPI package, and no package registry download is required for the source CLI.
 
 ## Try a reversible installation
 
@@ -37,9 +37,11 @@ agentkit install ../agentkit-demo --interactive
 agentkit rollback ../agentkit-demo --adapter codex
 ~~~
 
-Choose codex in the interactive prompt and type APPLY to confirm. Rollback also previews by default. Add `--apply` to move the managed file into quarantine. Existing files are never adopted automatically. Use the same adapter when updating or rolling back.
+Choose codex in the interactive prompt and type APPLY to confirm. Rollback also previews by default. Add `--apply` to restore the previous managed file; rolling back the initial installation moves the file into quarantine. Existing files are never adopted automatically. Use the same adapter when updating or rolling back.
 
-## Guided setup on main
+## Guided setup
+
+The main branch (0.3.0) adds a guided setup wizard:
 
 ~~~sh
 agentkit doctor --project ../agentkit-demo
@@ -76,8 +78,8 @@ The second command prints `{"permitted": false}` and exits with code 4. A task c
 | validate, permit, audit | Validate a card, check a relative write or emit a minimal decision record |
 | plan, check | Check permission or availability for a named secret without printing its value |
 
-Use `-` for a JSON card on stdin. The maximum input size per JSON file is 64 KiB. Exit codes: 0 success, 2 invalid input or conflict, 3 missing, 4 denied, 5 backend unavailable.
+Use `-` for a JSON card on stdin. The maximum input size per JSON file is 64 KiB. Exit codes: 0 success, 2 invalid input, missing file or conflict, 3 missing secret entry, 4 denied, 5 backend unavailable.
 
 ## Contributing
 
-Run `python -B -m unittest discover -s tests -v`. See [contributing](CONTRIBUTING.md) and [release notes](CHANGELOG.md). Licensed under [Apache-2.0](LICENSE).
+Run `python -B -m unittest discover -s tests -v` and `python -m ruff check .`. See [contributing](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [release notes](CHANGELOG.md). Licensed under [Apache-2.0](LICENSE).

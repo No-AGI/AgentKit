@@ -30,13 +30,13 @@ def diagnose():
         for name in ("Visual Studio Code", "Cursor", "Windsurf"):
             if (Path("/Applications") / (name + ".app")).is_dir():
                 desktop.append(name)
-    return dict(
-        system=sys.platform,
-        python=platform.python_version(),
-        commands=commands,
-        desktop=desktop,
-        keyring_installed=importlib.util.find_spec("keyring") is not None,
-    )
+    return {
+        "system": sys.platform,
+        "python": platform.python_version(),
+        "commands": commands,
+        "desktop": desktop,
+        "keyring_installed": importlib.util.find_spec("keyring") is not None,
+    }
 
 
 def inspect_rules(project):

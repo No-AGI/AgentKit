@@ -4,7 +4,7 @@ Treat cards, paths and repository text as untrusted. Do not use cards to grant a
 
 Use fixed policies and identities under host control. A label supplied by the caller is not authentication. Processes under one account can often access the same unlocked key store. Use separate identities for hostile workloads. Native dependencies and plugins are part of the trust boundary. Do not run probes from untrusted checkouts.
 
-Never post credentials, raw logs, sensitive task cards or private repository details in an issue. Use private vulnerability reporting when enabled, or contact the maintainer privately. Revoke exposed credentials before editing files or history.
+Never post credentials, raw logs, sensitive task cards or private repository details in an issue. Use private vulnerability reporting (Security → Report a vulnerability) or contact the maintainer privately. Revoke exposed credentials before editing files or history.
 
 ## Local installation
 

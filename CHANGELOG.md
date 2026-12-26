@@ -1,10 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.3.0
 
 - Guided setup with a preview and explicit confirmation.
 - English and Russian command help and interactive prompts.
 - Read-only project diagnostics for parallel rules and missing imports.
+- Documentation clarifications, issue templates and lint checks.
 
 ## 0.2.0
 

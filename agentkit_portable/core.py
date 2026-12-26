@@ -2,7 +2,18 @@ import json
 
 from .permissions import parts, permits
 
-FIELDS = set("task goal root write allow exclude owner journal checks rollback".split())
+FIELDS = {
+    "task",
+    "goal",
+    "root",
+    "write",
+    "allow",
+    "exclude",
+    "owner",
+    "journal",
+    "checks",
+    "rollback",
+}
 
 
 def unique(pairs):

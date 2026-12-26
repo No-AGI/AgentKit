@@ -10,7 +10,7 @@ def record(card, decision):
         card, ensure_ascii=False, sort_keys=True, separators=(",", ":")
     ).encode()
     return {
-        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "timestamp": datetime.datetime.now(datetime.UTC).isoformat(),
         "card_sha256": hashlib.sha256(encoded).hexdigest(),
         "write_requested": card["write"],
         "decision": decision,

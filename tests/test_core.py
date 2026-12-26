@@ -170,6 +170,7 @@ class CliTests(unittest.TestCase):
             cwd=ROOT,
             capture_output=True,
             input=data,
+            check=False,
         )
 
     def test_stdin(self):

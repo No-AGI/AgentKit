@@ -51,16 +51,16 @@ def main(argv=None):
     wizard.add_argument("project", nargs="?")
     wizard.add_argument("--adapter", choices=ADAPTERS)
     layers(wizard)
-    descriptions = dict(
-        install="install project rules",
-        update="update managed rules",
-        rollback="reverse the last change",
-        profile="combine profile layers",
-        validate="validate a task card",
-        render="render instructions",
-        permit="check a proposed write",
-        audit="print a decision record",
-    )
+    descriptions = {
+        "install": "install project rules",
+        "update": "update managed rules",
+        "rollback": "reverse the last change",
+        "profile": "combine profile layers",
+        "validate": "validate a task card",
+        "render": "render instructions",
+        "permit": "check a proposed write",
+        "audit": "print a decision record",
+    }
     for action in ("install", "update", "rollback", "profile"):
         cmd = sub.add_parser(action, help=descriptions[action])
         layers(cmd)

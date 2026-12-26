@@ -24,8 +24,8 @@ Each managed target has a separate local history under ~/.agentkit/history. The 
 
 Stop if an active.lock or unfinished prepare record remains after an interruption. Check for active writers and compare the file with the recorded hashes. Back up the entire state before manual recovery. Never remove a lock during an active operation. Use trusted workspaces with no concurrent editors. Filesystem checks alone cannot stop a hostile process racing an update.
 
-## Onboarding on main
+## Onboarding
 
-Run agentkit init with an optional existing project path. Without a path you will be prompted for one. The wizard needs a terminal. It lists commands and recognized rule files before asking for an adapter. Use --lang ru before the command for Russian help and prompts.
+AgentKit 0.3.0 adds a guided setup wizard. Run agentkit init with an optional existing project path. Without a path you will be prompted for one. The wizard needs a terminal. It lists commands and recognized rule files before asking for an adapter. Use --lang ru before the command for Russian help and prompts.
 
 The doctor --project option checks known root files and .cursor/rules/agentkit.mdc only. An exact @AGENTS.md entry is classified as an import. A missing import target, a blocked path, or potential parallel rules produce warnings. The state existing-or-edited means that ownership could not be established. This is a structural check. It cannot determine whether two rules disagree semantically or which instructions an IDE loaded.

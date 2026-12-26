@@ -5,7 +5,7 @@ import json
 import os
 import stat
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from .rules import RULES
@@ -107,9 +107,12 @@ def change(root, adapter, profile, action, apply=False, *, storage=None):
     else:
         new = rules(adapter, profile)
     after = digest(new) if new is not None else None
-    result = dict(
-        action=action, target=TARGETS[adapter], changed=prev != after, applied=False
-    )
+    result = {
+        "action": action,
+        "target": TARGETS[adapter],
+        "changed": prev != after,
+        "applied": False,
+    }
     if not apply or prev == after:
         return result
 
@@ -129,15 +132,15 @@ def change(root, adapter, profile, action, apply=False, *, storage=None):
                 raise ValueError()
 
         def log(event):
-            row = dict(
-                time=datetime.now(timezone.utc).isoformat(),
-                event=event,
-                id=token,
-                action=action,
-                before=prev,
-                after=after,
-                target=str(target),
-            )
+            row = {
+                "time": datetime.now(UTC).isoformat(),
+                "event": event,
+                "id": token,
+                "action": action,
+                "before": prev,
+                "after": after,
+                "target": str(target),
+            }
             with ledger.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(row) + "\n")
                 f.flush()
