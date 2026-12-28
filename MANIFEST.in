@@ -2,3 +2,5 @@ include AGENTS.md CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md SECURITY.md
 recursive-include docs *
 recursive-include examples *
 recursive-include tests *
+global-exclude __pycache__
+global-exclude *.py[cod]

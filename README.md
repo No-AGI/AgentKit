@@ -1,21 +1,37 @@
-<p align="center"><img src="docs/agentkit.svg" width="420" alt="AgentKit"></p>
+<p align="center"><img src="docs/agentkit-avatar.png" width="168" alt="AgentKit"></p>
 
 # AgentKit
 
 [![Tests](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml/badge.svg)](https://github.com/No-AGI/AgentKit/actions/workflows/tests.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
-Give an IDE assistant and a terminal agent the same task boundary. AgentKit validates a JSON task card, checks proposed writes, and installs project instructions only when you explicitly ask it to. Python 3.11+. The core works offline with no runtime dependencies.
+**Give your coding agents the same task and check where they may write.** AgentKit turns a JSON task card into instructions for your editor or terminal. Its offline CLI runs on Python 3.11+ with no runtime dependencies.
 
 [Русское руководство](docs/ru.md) · [Profiles and recovery](docs/setup.md) · [Integration guide](docs/integration.md) · [Security model](SECURITY.md)
 
-## Choose a version
+## Can the agent edit this file?
 
-[Download the latest release](https://github.com/No-AGI/AgentKit/releases/latest) for the stable CLI and release documentation. The main branch adds the onboarding wizard, English and Russian CLI prompts, and project diagnostics. These additions are not in the v0.2.0 wheel; see the [release notes](CHANGELOG.md) for the 0.3.0 changes.
+Imagine asking an agent to fix the setup guide. The [example card](examples/edit.json) allows edits under `docs` and excludes `docs/private`. Check the proposed path before handing a write to your host.
+
+![AgentKit checks three proposed writes against the same documentation task](docs/demo.gif)
+
+| Proposed write | Decision | Reason |
+| --- | --- | --- |
+| `docs/guide.md` | Allow | Inside the permitted folder |
+| `docs/private/notes.md` | Deny | An exclusion takes priority |
+| `src/main.py` | Deny | Outside the task |
+
+**The host enforces access.** AgentKit checks path text. It cannot stop an editor from writing files on its own. See the [security model](SECURITY.md) before integrating it.
+
+![How the task card, instructions and host checks fit together](docs/workflow.svg)
+
+[Five reproducible demos](docs/demos.md) · [Client experiments](docs/client-lab.md) · [Verification report](docs/verification.md) · [Download a release](https://github.com/No-AGI/AgentKit/releases/latest)
 
 ## Quick start
 
-In a dedicated virtual environment, from the repository root:
+Start from a source checkout or an extracted source archive. The examples live in the source tree. Run `python -B examples/demo.py` from its root for a self-contained tour in a temporary workspace.
+
+To use the installed CLI, run these commands from the same directory in a dedicated virtual environment.
 
 ~~~sh
 python -m pip install .
@@ -28,24 +44,24 @@ Without installation, replace `agentkit` with `python -m agentkit_portable`. The
 
 ## Try a reversible installation
 
-Choose a disposable directory outside this checkout. Preview the target first.
+Use a new disposable subdirectory. Preview the target first. The installer rejects paths containing `..` components.
 
 ~~~sh
-mkdir ../agentkit-demo
-agentkit install ../agentkit-demo --adapter codex
-agentkit install ../agentkit-demo --interactive
-agentkit rollback ../agentkit-demo --adapter codex
+mkdir agentkit-demo
+agentkit install agentkit-demo --adapter codex
+agentkit install agentkit-demo --interactive
+agentkit rollback agentkit-demo --adapter codex
 ~~~
 
 Choose codex in the interactive prompt and type APPLY to confirm. Rollback also previews by default. Add `--apply` to restore the previous managed file; rolling back the initial installation moves the file into quarantine. Existing files are never adopted automatically. Use the same adapter when updating or rolling back.
 
 ## Guided setup
 
-The main branch (0.3.0) adds a guided setup wizard:
+Inspect the demo directory and start the wizard in Russian.
 
 ~~~sh
-agentkit doctor --project ../agentkit-demo
-agentkit --lang ru init ../agentkit-demo
+agentkit doctor --project agentkit-demo
+agentkit --lang ru init agentkit-demo
 ~~~
 
 The wizard lists detected commands and existing rules without printing rule contents. Choose an adapter and review the preview. Only typing APPLY writes a file. Use --lang en for English. Machine-readable status codes keep their original names.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Run five offline examples in a disposable project and compare the results with the illustrated guides.
+- Document which clients loaded project rules during local experiments and where verification stops.
+- Exercise installer rejection with a real directory junction when Windows denies symlink creation due to missing privileges. Other creation errors now fail the test.
+
 ## 0.3.0
 
 - Guided setup with a preview and explicit confirmation.
