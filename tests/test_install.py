@@ -1,4 +1,6 @@
 import json
+import stat
+import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -116,9 +118,20 @@ class InstallerTests(unittest.TestCase):
         )
 
     def test_link(self):
+        link = self.root / ".cursor"
+        target = self.directory / "junction-target"
+        target.mkdir()
         try:
-            (self.root / ".cursor").symlink_to(self.directory, target_is_directory=True)
-        except OSError:
-            self.skipTest("symlinks unavailable")
+            link.symlink_to(target, target_is_directory=True)
+        except OSError as error:
+            if sys.platform != "win32" or getattr(error, "winerror", None) != 1314:
+                raise
+            import _winapi
+
+            _winapi.CreateJunction(str(target), str(link))
+            self.assertEqual(
+                link.lstat().st_reparse_tag, stat.IO_REPARSE_TAG_MOUNT_POINT
+            )
         with self.assertRaises(ValueError):
             self.run_change("install", adapter="cursor")
+        self.assertEqual(list(target.iterdir()), [])
